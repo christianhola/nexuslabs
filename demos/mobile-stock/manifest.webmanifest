@@ -1,0 +1,13 @@
+{
+  "name": "Shelfcount",
+  "short_name": "Shelfcount",
+  "description": "Stock in your pocket: items, scans, adjustments and counts.",
+  "start_url": "/items",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    { "src": "/nexuslabs/demos/mobile-stock/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/nexuslabs/demos/mobile-stock/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

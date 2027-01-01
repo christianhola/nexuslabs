@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A daily game of sizing one thing against another. Five a day, 20 seconds each." />
+    <title>Ballpark</title>
+    <link rel="icon" href="/nexuslabs/demos/ballpark/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/nexuslabs/demos/ballpark/assets/index-pMA4VNXd.js"></script>
+    <link rel="stylesheet" crossorigin href="/nexuslabs/demos/ballpark/assets/index-B_Y87WQT.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="card" id="card">
+        <header class="top">
+          <h1>Ballpark</h1>
+          <span class="badge" id="day"></span>
+          <span class="badge" id="clock" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>
+            <span id="secs">30</span>
+          </span>
+          <button class="btn icon" id="mute" type="button"></button>
+        </header>
+
+        <div class="marks" id="marks" aria-hidden="true"></div>
+
+        <div id="ready">
+          <h2>How many times bigger?</h2>
+          <div class="demo" aria-hidden="true">
+            <div class="stage">
+              <div class="col"><div class="bar" style="--h: 15px"></div></div>
+              <div class="col">
+                <div class="bar mine" style="--h: 105px; --from: 15px">
+                  <span class="grip"></span>
+                  <b class="tag">7×</b>
+                  <span class="hand" data-icon="Pointer"></span>
+                </div>
+              </div>
+            </div>
+            <div class="things">
+              <div class="thing"><span class="art plain" data-icon="Sun"></span><span class="name">A day</span></div>
+              <div class="thing"><span class="art" data-icon="CalendarDays"></span><span class="name">A week</span></div>
+            </div>
+          </div>
+          <ul class="rules">
+            <li><span class="ico" data-icon="MoveVertical"></span><span><strong>Drag the bar</strong> to size it against the other, or type a number</span></li>
+            <li><span class="ico" data-icon="Target"></span><span><strong>The closer, the more you score:</strong> 100 for a bullseye</span></li>
+            <li><span class="ico" data-icon="Users"></span><span><strong>Then see</strong> how everyone else guessed</span></li>
+          </ul>
+          <p class="meta">5 a day · 20 seconds each</p>
+          <button class="btn primary tall wide" id="start" type="button">Play</button>
+        </div>
+
+        <div id="play" hidden>
+          <h2 id="q"></h2>
+          <div class="stage" id="stage" tabindex="0" role="slider" aria-label="How many times bigger" aria-valuemin="1" aria-valuemax="10000">
+            <div class="col"><div class="bar" id="barA"></div></div>
+            <div class="col">
+              <div class="bar mine" id="barB"><span class="grip"></span></div>
+              <div class="ghost" id="ghost" hidden><span>You</span></div>
+            </div>
+          </div>
+          <div class="things" id="things">
+            <div class="thing">
+              <span class="art plain" id="artA"><span class="glyph"></span></span>
+              <span class="name" id="nameA"></span>
+              <span class="val" id="valA"></span>
+            </div>
+            <div class="thing">
+              <span class="art" id="artB"><span class="glyph"></span></span>
+              <span class="name" id="nameB"></span>
+              <span class="val" id="valB"></span>
+            </div>
+          </div>
+          <form class="row" id="form" autocomplete="off">
+            <div class="field" id="field">
+              <span class="times" aria-hidden="true">×</span>
+              <input id="guess" type="text" inputmode="decimal" enterkeyhint="go" spellcheck="false" aria-label="How many times bigger" />
+            </div>
+            <button class="btn primary tall" id="go">Guess</button>
+          </form>
+          <div id="result" hidden>
+            <p class="grade pop" id="grade"></p>
+            <div class="row">
+              <strong class="answer" id="answer" aria-live="polite"></strong>
+              <span class="chips">
+                <span class="badge pop" id="miss"></span>
+                <span class="badge solid pop" id="pts"></span>
+              </span>
+            </div>
+            <div class="crowd" id="crowd" hidden>
+              <div class="bins" id="bins" aria-hidden="true"></div>
+              <p class="standing" id="standing"></p>
+            </div>
+          </div>
+          <p class="how" id="how" hidden>
+            <span id="howText"></span>
+            <a id="src" target="_blank" rel="noopener" aria-label="Source" title="Source">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3" /></svg>
+            </a>
+          </p>
+          <button class="btn primary tall wide" id="next" type="button" hidden>Next</button>
+        </div>
+
+        <div id="done" hidden>
+          <p class="total"><span id="total"></span><small>/500</small></p>
+          <div class="row">
+            <span class="badge" id="countdown" title="Next set">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+              <span id="wait"></span>
+            </span>
+            <button class="btn primary tall" id="copy" type="button"></button>
+          </div>
+          <textarea id="share" readonly hidden aria-label="Your result"></textarea>
+        </div>
+      </section>
+    </main>
+  
+<style>
+#fb-bar,#fb-mail{position:fixed;z-index:2147483647;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none;border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#fb-bar{left:16px;bottom:16px;display:flex;align-items:center;gap:9px;padding:7px 13px 7px 8px;color:#f7f3ea;background:rgba(10,10,14,.78);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:.94;transition:opacity .25s,transform .25s}
+#fb-bar:hover{opacity:1;transform:translateY(-1px)}
+#fb-bar .mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#f3ce9f,#d8a273);color:#17130d;display:grid;place-items:center;font-size:10px;font-weight:800}
+#fb-bar .back{color:#f7f3ea;text-decoration:none}
+#fb-bar .name{color:rgba(247,243,234,.55);font-weight:500;max-width:20ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:1px solid rgba(255,255,255,.18);padding-left:9px}
+#fb-mail{right:16px;bottom:16px;display:inline-flex;align-items:center;gap:7px;padding:11px 15px;color:#17130d;background:#f3ce9f;border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#fb-mail:hover{background:#f8ddb9}
+#fb-mail svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fb-fallback{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:rgba(8,8,10,.86);backdrop-filter:blur(8px);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f7f3ea}
+#fb-fallback[hidden]{display:none}
+#fb-fallback .box{max-width:380px;background:#111116;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#fb-fallback b{display:block;font-size:18px;margin-bottom:8px;color:#fff}
+#fb-fallback p{color:#a8a29a;margin:0 0 18px}
+#fb-fallback a,#fb-fallback button{display:inline-block;margin-right:8px;padding:10px 14px;border-radius:999px;font:600 12px/1 inherit;text-decoration:none;cursor:pointer}
+#fb-fallback .primary{background:#f3ce9f;color:#17130d;border:0}
+#fb-fallback .ghost{background:transparent;color:#f7f3ea;border:1px solid rgba(255,255,255,.2)}
+@media(max-width:620px){#fb-bar .name,#fb-mail span{display:none}#fb-mail{padding:12px}}
+</style>
+<div id="fb-bar" role="navigation" aria-label="Navegación de la demo">
+  <span class="mark" aria-hidden="true">N</span>
+  <a class="back" id="fb-back" href="/nexuslabs/">← Catálogo</a>
+  <span class="name">Ballpark · demo estática</span>
+</div>
+<a id="fb-mail" href="mailto:info@nexviro.art?cc=meridian%40nexviro.art&subject=NEXUS%20LABS%20%C2%B7%20Ballpark&body=Hola%20NEXUS%20LABS%20%F0%9F%91%8B%20Me%20interesa%20la%20plantilla%20%C2%ABBallpark%C2%BB%20y%20quiero%20una%20versi%C3%B3n%20personalizada.%20La%20vi%20en%20%2Fnexuslabs%2Fdemos%2Fballpark%2F" data-name="Ballpark" data-email="info@nexviro.art" data-email-alt="meridian@nexviro.art" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><span>Escribir</span></a>
+<div id="fb-fallback" hidden role="alert">
+  <div class="box">
+    <b>Esta demo no terminó de cargar</b>
+    <p>Puede ser la conexión o una ruta interna. Reintenta o vuelve al catálogo; el resto de la biblioteca sigue disponible.</p>
+    <button class="primary" type="button" onclick="location.reload()">Reintentar</button>
+    <a class="ghost" href="/nexuslabs/">Ir al catálogo</a>
+  </div>
+</div>
+<script>(function(){var base="/nexuslabs/demos/ballpark/";
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;if(a.target&&a.target!=='_self')return;var h=a.getAttribute('href');if(h&&h.charAt(0)==='/'&&h.indexOf(base)!==0){e.preventDefault();location.href=base+h.slice(1);}},true);
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.fbBroken){t.dataset.fbBroken='1';t.style.visibility='hidden';}},true);
+var m=document.getElementById('fb-mail');if(m){var n=m.getAttribute('data-name'),to=m.getAttribute('data-email'),cc=m.getAttribute('data-email-alt');var subject='NEXUS LABS · '+n;var msg='Hola NEXUS LABS 👋 Me interesa la plantilla «'+n+'» y quiero una versión personalizada. La vi en '+location.href;m.href='mailto:'+to+'?cc='+encodeURIComponent(cc)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);}
+function guard(){var r=document.getElementById('root');if(!r||r.children.length)return;if((r.textContent||'').trim().length)return;var f=document.getElementById('fb-fallback');if(f)f.hidden=false;}
+setTimeout(guard,9000);window.addEventListener('load',function(){setTimeout(guard,3000)});
+})();</script></body>
+</html>

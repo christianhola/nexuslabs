@@ -1,0 +1,1 @@
+import{M as e}from"./Toast-BU1DHP6-.js";var t=e();function n(e){(0,t.useEffect)(()=>{let t=document.documentElement;return e?t.dataset.skin=e:delete t.dataset.skin,()=>{delete t.dataset.skin}},[e])}export{n as t};
